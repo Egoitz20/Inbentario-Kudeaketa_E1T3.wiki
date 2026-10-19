@@ -1,0 +1,1 @@
+En esta carpeta se podra ver que servicios se ha instalado en la VM
