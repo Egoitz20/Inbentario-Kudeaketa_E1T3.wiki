@@ -111,25 +111,21 @@ SSL konexioetarako 365 eguneko ziurtagiri autofirmatua sortzen dugu:
 
 `openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout /etc/ssl/private/vsftpd.key -out /etc/ssl/certs/vsftpd.crt`
 
-
-
-
-
 ## 1.4 Apache Konfigurazioa
-Zerbitzua instalatzeko sudo apt install apache2 komandoa erabili da. 
+Zerbitzua instalatzeko sudo `apt install apache2` komandoa erabili da. 
 
-/var/www barruan sartzen gara eta eduki nahi ditugun web-orriak jartzen ditugu (backend, frontend, html).
+`/var/www` barruan sartzen gara eta eduki nahi ditugun web-orriak jartzen ditugu (_backend_, _frontend_, _html_).
 
-Eta bi orriak konfiguratu ahal izateko eta HTTPS bidez entzun dezaten, /etc/apache2/sites-available bidera joango gara eta beren konfigurazio-fitxategiak eta dagozkien VirtualHost-ak sortuko ditugu:
+Eta bi orriak konfiguratu ahal izateko eta HTTPS bidez entzun dezaten, `/etc/apache2/sites-available` bidera joango gara eta beren konfigurazio-fitxategiak eta dagozkien VirtualHost-ak sortuko ditugu:
 
+`backend.conf`
 
-backend.conf:
-HTTP-tik HTTPS-ra birbideratua (server.talde3.edu), SSL ziurtagiriekin (talde3.crt / talde3.key) eta IP bidez mugatuta (Require ip 192.168.207.0/24). 
+`frontend.conf`
 
+### backend.conf:
+HTTP-tik HTTPS-ra birbideratua (**server.talde3.edu**), SSL ziurtagiriekin (**talde3.crt** / **talde3.key**) eta IP bidez mugatuta (`Require ip 192.168.207.0/24`). 
 
-
-
-frontend.conf
+### frontend.conf
 HTTP-tik HTTPS-ra birbideratua (talde3.edu / www.talde3.edu), eremu publikoa (/var/www/frontend -> Require all granted) eta eremu babestua (/var/www/frontend/admin -> AuthType Basic, AuthExternal pwauth, Require user administratzailea). 
 
 
