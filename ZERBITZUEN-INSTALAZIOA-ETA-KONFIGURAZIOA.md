@@ -1,57 +1,75 @@
 # 1. ZERBITZUAK
 ## 1.1 SSH Konfigurazioa
 
-Makina birtualaren barruan, behin instalatuta eta abiarazita, terminalera joango gara eta konfiguratuko den lehenengo gauza SSH zerbitzua izango da. Horretarako, makinan instalatuko dugu sudo apt install openssh-server komandoarekin, eta behin instalatuta SSHren konfigurazio-fitxategira joango gara: sudo nano /etc/ssh/sshd_config.
+Makina birtualaren barruan, behin instalatuta eta abiarazita, terminalera joango gara eta konfiguratuko den lehenengo gauza SSH zerbitzua izango da. Horretarako, makinan instalatuko dugu `sudo apt install openssh-server` komandoarekin, eta behin instalatuta SSHren konfigurazio-fitxategira joango gara: `sudo nano /etc/ssh/sshd_config.`
+
 Honako ezarpen hauek konfiguratu ditugu:
-Bezerotik SSH konexioa egitean, ezin da pasahitza erabili; Gako Publikoa/Pribatua erabili beharko da (autentifikazio asimetrikoa):
 
+* Bezerotik SSH konexioa egitean, ezin da pasahitza erabili; Gako Publikoa/Pribatua erabili beharko da (autentifikazio asimetrikoa):
 
-root erabiltzailea ezingo da SSH bidez sartu: 
+`PubkeyAuthentication yes`
 
-Gehienez 2 saio egongo dira aldi berean konektatuta: 
+`PasswordAuthentication no`
 
-5 minutu baino gehiagoko inaktibitatea badago (300 segundo), erabiltzailea zerbitzaritik deskonektatuko da: 
+* `Root` erabiltzailea ezingo da SSH bidez sartu:
+ 
+`PermitRootLogin no`
 
-SSH bidez sartu ezin diren erabiltzaileak: 
+* Gehienez 2 saio egongo dira aldi berean konektatuta: 
 
+`MaxSessions 2`
 
+* 5 minutu baino gehiagoko inaktibitatea badago (300 segundo), erabiltzailea zerbitzaritik deskonektatuko da: 
+
+`ClientAliveInterval 300`
+
+`ClientAliveCountMax 1`
+
+* SSH bidez sartu ezin diren erabiltzaileak:
+
+`DenyUsers frontuser`
 
 ## 2.1 SSH Gakoen Konfigurazioa
-Gakoa sortu:
+### Gakoa sortu:
 Bezero-ordenagailuan, honako komando hau sartzen da:
-sudo -u ikasle1 ssh-keygen -t rsa -b 4096 -C "nombreClave" 
-(edo irudian agertzen den bezala: 
-sudo ssh-keygen -t ed25519 -C "gako t3"
-). 
+`sudo ssh-keygen -t ed25519 -C "gako t3"`
 
-Gakoa pasatu
-Eta gako publikoa bezero-ordenagailutik SSH zerbitzarira bidaltzen da: ssh-copy-id talde3@192.168.207.73
-Garrantzitsua -> Beharrezkoa da PasswordAuthentication yes egotea; bestela, arazoak emango ditu gakoa pasatzeko eta saioa hasteko orduan.
-Saioa hasi 
+### Gakoa pasatu
+Eta gako publikoa bezero-ordenagailutik SSH zerbitzarira bidaltzen da: `ssh-copy-id talde3@192.168.207.33`
+* Garrantzitsua -> Beharrezkoa da `PasswordAuthentication yes` egotea; bestela, arazoak emango ditu gakoa pasatzeko eta saioa hasteko orduan.
+
+### Saioa hasi 
 Behin gakoa pasatuta, honako komando honekin konektatzen gara:
-ssh talde3@192.168.207.73
+
+`ssh talde3@192.168.207.33`
 
 ## 1.3 FTP Konfigurazioa (vsftpd)
 Zerbitzu hori instalatzeko honako komando hau erabiltzen da: 
-sudo apt install vsftpd. 
 
+`sudo apt install vsftpd.`
 
+Orain, bere konfigurazio-fitxategi nagusian sartzeko honako bide hau erabiliko dugu: 
 
-Orain, bere konfigurazio-fitxategi nagusian sartzeko honako bide hau erabiliko dugu: sudo nano /etc/vsftpd.conf. 
+`sudo nano /etc/vsftpd.conf`. 
 
 Honako konfigurazio hau egingo dugu:
-Portuaren entzuketa beti gaituko da (listen=YES), lehenetsita ezezkoan dator. GARRANTZITSUA da listen_ipv6=NO jartzea IPv6 bidez ez entzuteko eta gatazkak saihesteko: 
+* Portuaren entzuketa beti gaituko da (`listen=YES`), lehenetsita ezezkoan dator. GARRANTZITSUA da `listen_ipv6=NO` jartzea IPv6 bidez ez entzuteko eta gatazkak saihesteko: 
 
-Erabiltzaile anonimoak egotea nahi dugunez, aukera hau gaituko dugu:
+* Erabiltzaile anonimoak egotea nahi dugunez, aukera hau gaituko dugu:
 
-Erabiltzaileek fitxategiak editatu/idatzi ahal izatea gaitzen da: 
+`anonymous_enable=YES`
 
-Erabiltzaile lokalak gaitzen dira eta beren chroot direktorioan idatzi ahal izatea gaitzen da: 
+* Erabiltzaileek fitxategiak editatu/idatzi ahal izatea gaitzen da: 
 
+`write_enable=YES`
 
+* Erabiltzaile lokalak gaitzen dira eta beren chroot direktorioan idatzi ahal izatea gaitzen da:
 
+`local_enable=YES`
 
-Erabiltzaile anonimoen baimenak eta direktorio erroa konfiguratzen dira: fitxategiak igotzea (anon_upload_enable=YES) eta direktorio berriak sortzea (anon_mkdir_write_enable=YES) baimentzen da, pasahitzik eskatu gabe (no_anon_password=YES), /srv/ftp erro-direktorioa ezarriz (anon_root=/svr/ftp), baina bestelako idazketa/ezabaketa baimenak ukatuz (anon_other_write_enable=NO): 
+`allow_writeable_chroot=YES`
+
+* Erabiltzaile anonimoen baimenak eta direktorio erroa konfiguratzen dira: fitxategiak igotzea (anon_upload_enable=YES) eta direktorio berriak sortzea (anon_mkdir_write_enable=YES) baimentzen da, pasahitzik eskatu gabe (no_anon_password=YES), /srv/ftp erro-direktorioa ezarriz (anon_root=/svr/ftp), baina bestelako idazketa/ezabaketa baimenak ukatuz (anon_other_write_enable=NO): 
 
 
 SSL/TLS zifraketa gaitzen da konexio seguruak bermatzeko: RSA ziurtagiriaren eta gako pribatuaren bideak zehazten dira, konexio anonimo zein lokaletarako SSL behartzen da, eta TLSv1 gaitzen da (SSLv2 eta SSLv3 desgaituz): 
@@ -117,5 +135,3 @@ FTPko ukatutako erabiltzaileen zerrendan (/etc/vsftpd.user_list) FTP erabiltzea 
 ## 2.2 FTP
 
 ## 2.3 Apache2
-
-
