@@ -126,18 +126,14 @@ Eta bi orriak konfiguratu ahal izateko eta HTTPS bidez entzun dezaten, `/etc/apa
 HTTP-tik HTTPS-ra birbideratua (**server.talde3.edu**), SSL ziurtagiriekin (**talde3.crt** / **talde3.key**) eta IP bidez mugatuta (`Require ip 192.168.207.0/24`). 
 
 ### frontend.conf
-HTTP-tik HTTPS-ra birbideratua (talde3.edu / www.talde3.edu), eremu publikoa (/var/www/frontend -> Require all granted) eta eremu babestua (/var/www/frontend/admin -> AuthType Basic, AuthExternal pwauth, Require user administratzailea). 
-
-
+HTTP-tik HTTPS-ra birbideratua (_talde3.edu_ / _www.talde3.edu_), eremu publikoa (`/var/www/frontend` -> `Require all granted)` eta eremu babestua (`/var/www/frontend/admin` -> `AuthType Basic`, `AuthExternal pwauth`, `Require user administratzailea`). 
 
 ## 1.5 Linux barruan erabiltzaileak sortzea
-frontuser eta backuser erabiltzaileak sortzen dira: 
-
+**frontuser** eta **backuser** erabiltzaileak sortzen dira: 
 
 Dagokion VirtualHost-aren baimenak esleitzen zaizkio:
 
-
-FTPko ukatutako erabiltzaileen zerrendan (/etc/vsftpd.user_list) FTP erabiltzea nahi ez dugun erabiltzailea jartzen dugu: 
+FTPko ukatutako erabiltzaileen zerrendan (`/etc/vsftpd.user_list`) FTP erabiltzea nahi ez dugun erabiltzailea jartzen dugu, **backuser** gure kasuan
 
 # 2. ZERBITZUEN EGIAZTAPENA
 ## 2.1 SSH
