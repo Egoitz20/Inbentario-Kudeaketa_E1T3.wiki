@@ -69,33 +69,47 @@ Honako konfigurazio hau egingo dugu:
 
 `allow_writeable_chroot=YES`
 
-* Erabiltzaile anonimoen baimenak eta direktorio erroa konfiguratzen dira: fitxategiak igotzea (anon_upload_enable=YES) eta direktorio berriak sortzea (anon_mkdir_write_enable=YES) baimentzen da, pasahitzik eskatu gabe (no_anon_password=YES), /srv/ftp erro-direktorioa ezarriz (anon_root=/svr/ftp), baina bestelako idazketa/ezabaketa baimenak ukatuz (anon_other_write_enable=NO): 
+* Erabiltzaile anonimoen baimenak eta direktorio erroa konfiguratzen dira: fitxategiak igotzea (`anon_upload_enable=YES`) eta direktorio berriak sortzea (`anon_mkdir_write_enable=YES`) baimentzen da, pasahitzik eskatu gabe (`no_anon_password=YES`), `/srv/ftp` erro-direktorioa ezarriz (`anon_root=/svr/ftp`), baina bestelako idazketa/ezabaketa baimenak ukatuz (`anon_other_write_enable=NO`): 
 
 
-SSL/TLS zifraketa gaitzen da konexio seguruak bermatzeko: RSA ziurtagiriaren eta gako pribatuaren bideak zehazten dira, konexio anonimo zein lokaletarako SSL behartzen da, eta TLSv1 gaitzen da (SSLv2 eta SSLv3 desgaituz): 
+* SSL/TLS zifraketa gaitzen da konexio seguruak bermatzeko: `RSA` ziurtagiriaren eta gako pribatuaren bideak zehazten dira, konexio anonimo zein lokaletarako SSL behartzen da, eta `TLSv1` gaitzen da (`SSLv2` eta `SSLv3` desgaituz): 
+
+`rsa_cert_file=/etc/ssl/certs/vsftpd.crt`
+
+`rsa_private_key_file=/etc/ssl/private/vsftpd.key`
+
+`ssl_enable=YES`
+
+`allow_anon_ssl=YES`
+
+`force_anon_logins_ssl=YES`
+
+`force_anon_data_ssl=YES`
+
+`ssl_tlsv1=YES`
+
+`ssl_sslv2=NO`
+
+`ssl_sslv3=NO`
+
+`require_ssl_reuse=NO`
+
+`ssl_ciphers=HIGH`
+
+* Konexioaren denbora-mugak (_timeout_) ezartzen dira: 300 segundo saio inaktiboetarako (`idle_session_timeout=300`), 120 segundo datu-konexioetarako (`data_connection_timeout=120`), eta 60 segundo konexioa onartzeko zein ezartzeko (`accept_timeout=60`, `connect_timeout=60`):
+
+* ezero-kopuruaren eta banda-zabaleraren mugak ezartzen dira: gehienez 50 bezero aldi berean (`max_clients=50`), gehienez 5 konexio IP bakoitzeko (`max_per_ip=5`), erabiltzaile anonimoentzako gehieneko abiadura 100 KB/s-ra mugatuta (`anon_max_rate=102400`), eta erabiltzaile lokalentzat mugarik gabe (`local_max_rate=0`): 
+
+* Erabiltzaileen sarbidea ukatzeko zerrenda (`userlist`) gaitzen da, zerrendan dauden erabiltzaileei FTP sarbidea ukatzeko (`userlist_enable=YES` eta `userlist_deny=YES`): 
+
+### Direktorioak eta baimenak sortzea
+FTP zerbitzarirako `/srv/ftp/public` direktorioa sortzen dugu eta dagozkion jabeak eta baimenak esleitzen dizkiogu (`root:root` erro-direktorioarentzat eta `ftp:ftp` karpeta publikoarentzat, `755` baimenekin):
 
 
-Konexioaren denbora-mugak (timeout) ezartzen dira: 300 segundo saio inaktiboetarako (idle_session_timeout=300), 120 segundo datu-konexioetarako (data_connection_timeout=120), eta 60 segundo konexioa onartzeko zein ezartzeko (accept_timeout=60, connect_timeout=60):
-
-
-
-
-ezero-kopuruaren eta banda-zabaleraren mugak ezartzen dira: gehienez 50 bezero aldi berean (max_clients=50), gehienez 5 konexio IP bakoitzeko (max_per_ip=5), erabiltzaile anonimoentzako gehieneko abiadura 100 KB/s-ra mugatuta (anon_max_rate=102400), eta erabiltzaile lokalentzat mugarik gabe (local_max_rate=0): 
-
-Erabiltzaileen sarbidea ukatzeko zerrenda (userlist) gaitzen da, zerrendan dauden erabiltzaileei FTP sarbidea ukatzeko (userlist_enable=YES eta userlist_deny=YES): 
-
-
-
-Direktorioak eta baimenak sortzea
-FTP zerbitzarirako /srv/ftp/public direktorioa sortzen dugu eta dagozkion jabeak eta baimenak esleitzen dizkiogu (root:root erro-direktorioarentzat eta ftp:ftp karpeta publikoarentzat, 755 baimenekin):
-
-
-Sinatutako ziurtagiria
+### Sinatutako ziurtagiria
 SSL konexioetarako 365 eguneko ziurtagiri autofirmatua sortzen dugu:
 
-openssl req -x509 -nodes -days 365 -newkey rsa:2048 \
-  -keyout /etc/ssl/private/vsftpd.key \
-  -out /etc/ssl/certs/vsftpd.crt
+`openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout /etc/ssl/private/vsftpd.key -out /etc/ssl/certs/vsftpd.crt`
 
 
 
