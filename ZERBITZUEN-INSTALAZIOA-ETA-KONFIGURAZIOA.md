@@ -134,10 +134,3 @@ HTTP-tik HTTPS-ra birbideratua (_talde3.edu_ / _www.talde3.edu_), eremu publikoa
 Dagokion VirtualHost-aren baimenak esleitzen zaizkio:
 
 FTPko ukatutako erabiltzaileen zerrendan (`/etc/vsftpd.user_list`) FTP erabiltzea nahi ez dugun erabiltzailea jartzen dugu, **backuser** gure kasuan
-
-# 2. ZERBITZUEN EGIAZTAPENA
-## 2.1 SSH
-
-## 2.2 FTP
-
-## 2.3 Apache2
